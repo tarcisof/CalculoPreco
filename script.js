@@ -44,7 +44,7 @@ function calcularPreco() {
         precoComFrete = precoSemFrete + frete;
         infoLucro = "Margem variável conforme custo + frete fixo";
     } 
-    else if (productType === 'hidratante'){
+    else if (productType === 'hidratante_vrj'){
         tipoVenda = "Varejo";
         if (custo <= 50) {
             precoSemFrete = custo / 0.5;
