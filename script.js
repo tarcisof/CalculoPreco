@@ -44,6 +44,20 @@ function calcularPreco() {
         precoComFrete = precoSemFrete + frete;
         infoLucro = "Margem variável conforme custo + frete fixo";
     } 
+    else if (productType === 'hidratante'){
+        tipoVenda = "Varejo";
+        if (custo <= 50) {
+            precoSemFrete = custo / 0.5;
+        } else if (custo > 50 && custo <= 60) {
+            precoSemFrete = custo / 0.45;
+        } else if (custo > 60 && custo < 100) {
+            precoSemFrete = custo / 0.40;
+        } else { // custo >= 100
+            precoSemFrete = custo / 0.35;
+        }
+            precoComFrete = precoSemFrete + 7.30;
+        infoLucro = "Margem variável conforme custo + frete fixo de R$7,30";
+    }
 
     else if (productType === 'hidratante') {
         tipoVenda = "Atacado";
