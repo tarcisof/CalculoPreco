@@ -1,7 +1,7 @@
 function calcularPreco() {
     const custo = parseFloat(document.getElementById('custo').value);
     const productType = document.querySelector('input[name="productType"]:checked').value;
-    const frete = 7 / 0.96;
+    const frete = 1.5;
     let precoSemFrete = 0;
     let precoComFrete = 0;
     let tipoVenda = "Varejo";
@@ -25,8 +25,7 @@ function calcularPreco() {
         } else {
             precoSemFrete = custo / 0.7;
         }
-        precoComFrete = precoSemFrete + frete;
-        infoLucro = "Margem variável conforme custo + frete fixo";
+        infoLucro = "Margem variável conforme custo + frete fixo de R$ 1,50";
     } 
     else if (productType === 'smartwatch') {
         tipoVenda = "Varejo";
@@ -41,10 +40,9 @@ function calcularPreco() {
         } else {
             precoSemFrete = custo / 0.55;
         }
-        precoComFrete = precoSemFrete + frete;
-        infoLucro = "Margem variável conforme custo + frete fixo";
+        infoLucro = "Margem variável conforme custo + frete fixo de R$ 1,50";
     } 
-    else if (productType === 'hidratante_vrj'){
+    else if (productType === 'hidratante_vrj') {
         tipoVenda = "Varejo";
         if (custo <= 50) {
             precoSemFrete = custo / 0.5;
@@ -55,44 +53,43 @@ function calcularPreco() {
         } else { // custo >= 100
             precoSemFrete = custo / 0.35;
         }
-            precoComFrete = precoSemFrete + 7.30;
-        infoLucro = "Margem variável conforme custo + frete fixo de R$7,30";
+        infoLucro = "Margem variável conforme custo + frete fixo de R$ 1,50";
     }
-
+    else if (productType === 'higiene') {
+        tipoVenda = "Varejo";
+        precoSemFrete = custo / 0.65; // 35% lucro
+        infoLucro = "Lucro: 35% + frete fixo de R$ 1,50";
+    }
     else if (productType === 'hidratante') {
         tipoVenda = "Atacado";
         precoSemFrete = custo / 0.74; // 26% lucro
-        precoComFrete = precoSemFrete / 0.98; // +2% frete
-        infoLucro = "Lucro: 26% + Frete: 2%";
+        infoLucro = "Lucro: 26% + frete fixo de R$ 1,50";
     } else if (productType === 'perfume25') {
         tipoVenda = "Atacado";
         precoSemFrete = custo / 0.72; // 28% lucro
-        precoComFrete = precoSemFrete / 0.98; // +2% frete
-        infoLucro = "Lucro: 28% + Frete: 2%";
+        infoLucro = "Lucro: 28% + frete fixo de R$ 1,50";
     } else if (productType === 'perfume80_100') {
         tipoVenda = "Atacado";
         precoSemFrete = custo / 0.75; // 25% lucro
-        precoComFrete = precoSemFrete / 0.98; // +2% frete
-        infoLucro = "Lucro: 25% + Frete: 2%";
-    } else if (productType==='diversos'){
-        tipoVenda="Atacado";
-        precoSemFrete= custo / 0.76; //24% lucro
-        precoComFrete = precoSemFrete / 0.98; // +2% frete
-        infoLucro="Lucro: 24% + Frete: 2%"
-    } else if (productType === 'roupa_acad'){
-        tipoVenda="Atacado";
-        precoSemFrete = custo / 0.75;
-        precoComFrete = (precoSemFrete + 7) / 0.96;
-        infoLucro = "Lucro: 25% + Frete: R$7 + 4%";
+        infoLucro = "Lucro: 25% + frete fixo de R$ 1,50";
+    } else if (productType === 'diversos') {
+        tipoVenda = "Atacado";
+        precoSemFrete = custo / 0.76; // 24% lucro
+        infoLucro = "Lucro: 24% + frete fixo de R$ 1,50";
+    } else if (productType === 'roupa_acad') {
+        tipoVenda = "Atacado";
+        precoSemFrete = custo / 0.75; // 25% lucro
+        infoLucro = "Lucro: 25% + frete fixo de R$ 1,50";
     }
 
+    precoComFrete = precoSemFrete + frete;
 
     document.getElementById('resultado').innerHTML = `
         <strong>Tipo de venda:</strong> ${tipoVenda}<br>
         <strong>Preço sem frete:</strong> R$ ${precoSemFrete.toFixed(2)}<br>
         <strong>Preço com frete:</strong> R$ ${precoComFrete.toFixed(2)}<br>
         <small>${infoLucro}</small><br>
-        ${tipoVenda === "Varejo" ? `<small>Frete fixo = R$7 / 0.96 = R$ ${frete.toFixed(2)}</small>` : ""}
+        <small>Frete fixo = R$ ${frete.toFixed(2)}</small>
     `;
 }
 
